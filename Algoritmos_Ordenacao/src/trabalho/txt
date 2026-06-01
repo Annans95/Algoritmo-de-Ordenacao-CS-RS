@@ -1,0 +1,26 @@
+ Por que só existe uma opção para mostrar a lista ordenada?
+ Só existe uma opção (Opção 4) porque o resultado final esperado é o mesmo:
+ a lista em ordem crescente.
+
+Não importa se você usa o Counting Sort ou o Radix Sort,
+o objetivo final é idêntico. O menu funciona assim:
+
+Você escolhe a Opção 2: O programa roda o Counting Sort, organiza a lista e avisa que terminou.
+
+Você escolhe a Opção 4: O programa lê a lista (que acabou de ser organizada pelo Counting Sort) e exibe os números ordenados.
+
+Se depois você escolher a Opção 3: O programa restaura a lista bagunçada, roda o Radix Sort e organiza a lista novamente.
+Quando você clicar na Opção 4, verá a lista ordenada por ele.
+
+A diferença real que você vai apresentar ao professor não está no resultado visual da lista,
+mas sim no tempo que cada um levou (que é exibido na Opção 6).
+
+Por que o JOptionPane.showMessageDialog começa com null?
+
+O JOptionPane.showMessageDialog precisa de informações específicas para desenhar a caixinha na tela. A estrutura dele é:
+JOptionPane.showMessageDialog(componentePai, mensagem);
+
+O primeiro argumento (null): Define a qual janela principal (componente pai) essa caixinha de mensagem pertence.
+Quando passamos null (nulo), estamos dizendo ao Java: "Essa caixinha é independente, centralize ela no meio da tela do computador".
+Se colocássemos uma janela ali, a caixinha nasceria travada bem em cima dessa janela.
+

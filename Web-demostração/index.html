@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radix Sort e Counting Sort</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="topbar" aria-label="Navegação principal">
+      <a href="#simulador" class="brand">
+        <span class="brand-mark">#</span>
+        SortLab
+      </a>
+      <div class="nav-links">
+        <a href="#comparacao">Comparação</a>
+        <a href="#conceitos">Conceitos</a>
+        <a href="#simulador">Simulador</a>
+      </div>
+    </nav>
+
+    <section class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Algoritmos de ordenação não comparativos</p>
+        <h1>Veja Radix Sort e Counting Sort ordenando uma lista, passo a passo.</h1>
+        <p class="hero-text">
+          Um site interativo para demonstrar como os valores passam por contagem,
+          distribuição e reconstrução, com complexidade, estabilidade e uso de memória
+          explicados de forma visual.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#simulador">Abrir simulador</a>
+          <a class="button ghost" href="#comparacao">Ver comparação</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="mini-array">
+          <span style="--h: 42%">24</span>
+          <span style="--h: 84%">91</span>
+          <span style="--h: 58%">47</span>
+          <span style="--h: 28%">12</span>
+          <span style="--h: 72%">68</span>
+          <span style="--h: 50%">35</span>
+        </div>
+        <div class="digit-track">
+          <span>1s</span>
+          <span>10s</span>
+          <span>100s</span>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section class="section comparison" id="comparacao">
+      <div class="section-heading">
+        <p class="eyebrow">Resumo rápido</p>
+        <h2>O que muda entre eles?</h2>
+      </div>
+      <div class="comparison-grid">
+        <article class="info-card accent-green">
+          <h3>Counting Sort</h3>
+          <p>Conta quantas vezes cada valor aparece e usa essas contagens para montar a lista ordenada.</p>
+          <dl>
+            <div><dt>Tempo</dt><dd>O(n + k)</dd></div>
+            <div><dt>Espaço</dt><dd>O(n + k)</dd></div>
+            <div><dt>Estável</dt><dd>Sim, se reconstruído de trás para frente</dd></div>
+            <div><dt>In-place</dt><dd>Não</dd></div>
+          </dl>
+        </article>
+        <article class="info-card accent-red">
+          <h3>Radix Sort</h3>
+          <p>Ordena por dígitos, normalmente do menos significativo para o mais significativo, usando uma ordenação estável em cada rodada.</p>
+          <dl>
+            <div><dt>Tempo</dt><dd>O(d(n + b))</dd></div>
+            <div><dt>Espaço</dt><dd>O(n + b)</dd></div>
+            <div><dt>Estável</dt><dd>Sim, quando a etapa por dígito é estável</dd></div>
+            <div><dt>In-place</dt><dd>Não</dd></div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section class="section simulator" id="simulador">
+      <div class="section-heading">
+        <p class="eyebrow">Demonstração interativa</p>
+        <h2>Controle a ordenação</h2>
+      </div>
+
+      <div class="workspace">
+        <aside class="controls" aria-label="Controles do simulador">
+          <div class="control-group">
+            <label for="numbers">Lista de números</label>
+            <textarea id="numbers" rows="4">29, 10, 14, 37, 13, 10, 4, 24</textarea>
+            <small>Use inteiros positivos separados por vírgula, espaço ou colchetes. O simulador aceita até 120 valores entre 0 e 999.</small>
+          </div>
+
+          <div class="control-group">
+            <label for="speed">Velocidade</label>
+            <input id="speed" type="range" min="1" max="100" value="82">
+            <small id="speed-label">Rápida</small>
+          </div>
+
+          <div class="button-row">
+            <button class="button primary" id="build">Preparar</button>
+            <button class="button dark" id="play">Rodar os dois</button>
+            <button class="button ghost" id="step">Passo dos dois</button>
+          </div>
+          <div class="button-row">
+            <button class="button ghost" id="random">Nova lista</button>
+            <button class="button ghost" id="reset">Reiniciar</button>
+          </div>
+        </aside>
+
+        <section class="stage split-stage" aria-live="polite">
+          <div class="stage-header">
+            <div>
+              <p class="eyebrow">Visualização paralela</p>
+              <h3>Counting Sort e Radix Sort lado a lado</h3>
+            </div>
+          </div>
+
+          <div class="metrics-grid" aria-label="Métricas da lista atual">
+            <article class="metric-card">
+              <span>Counting Sort</span>
+              <strong id="counting-time">--</strong>
+              <small id="counting-space">Espaço: --</small>
+            </article>
+            <article class="metric-card">
+              <span>Radix Sort</span>
+              <strong id="radix-time">--</strong>
+              <small id="radix-space">Espaço: --</small>
+            </article>
+            <article class="metric-card">
+              <span>Entrada</span>
+              <strong id="input-size">--</strong>
+              <small id="input-range">Intervalo: --</small>
+            </article>
+            <article class="metric-card">
+              <span>Leitura</span>
+              <strong id="current-complexity">--</strong>
+              <small id="current-stability">--</small>
+            </article>
+          </div>
+
+          <div class="comparison-result" id="comparison-result">
+            Rode Counting Sort e Radix Sort na mesma lista para ver qual foi mais rápido e qual usou menos espaço.
+          </div>
+
+          <div class="dual-simulation">
+            <article class="algorithm-panel accent-green">
+              <div class="algorithm-header">
+                <div>
+                  <p class="eyebrow">Counting Sort</p>
+                  <h3 id="counting-title">Pronto para começar</h3>
+                </div>
+                <div class="step-counter" id="counting-counter">0 / 0</div>
+              </div>
+              <div class="bars compact-bars" id="counting-bars" aria-label="Counting Sort em barras"></div>
+              <div class="explain-panel">
+                <p class="label">Etapa atual</p>
+                <p id="counting-explanation">Clique em Preparar para gerar os passos.</p>
+              </div>
+              <div class="memory-grid lane-memory">
+                <div>
+                  <p class="label">Auxiliar</p>
+                  <div class="bucket-list" id="counting-buckets"></div>
+                </div>
+                <div>
+                  <p class="label">Lista</p>
+                  <div class="array-line" id="counting-array-line"></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="algorithm-panel accent-red">
+              <div class="algorithm-header">
+                <div>
+                  <p class="eyebrow">Radix Sort</p>
+                  <h3 id="radix-title">Pronto para começar</h3>
+                </div>
+                <div class="step-counter" id="radix-counter">0 / 0</div>
+              </div>
+              <div class="bars compact-bars" id="radix-bars" aria-label="Radix Sort em barras"></div>
+              <div class="explain-panel">
+                <p class="label">Etapa atual</p>
+                <p id="radix-explanation">Clique em Preparar para gerar os passos.</p>
+              </div>
+              <div class="memory-grid lane-memory">
+                <div>
+                  <p class="label">Auxiliar</p>
+                  <div class="bucket-list" id="radix-buckets"></div>
+                </div>
+                <div>
+                  <p class="label">Lista</p>
+                  <div class="array-line" id="radix-array-line"></div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="section concepts" id="conceitos">
+      <div class="section-heading">
+        <p class="eyebrow">Para apresentar</p>
+        <h2>Conceitos principais</h2>
+      </div>
+      <div class="concept-grid">
+        <article>
+          <span class="concept-number">01</span>
+          <h3>Complexidade de tempo</h3>
+          <p>Counting Sort depende da quantidade de itens e do intervalo dos valores. Radix Sort depende da quantidade de dígitos processados.</p>
+        </article>
+        <article>
+          <span class="concept-number">02</span>
+          <h3>Complexidade de espaço</h3>
+          <p>Os dois usam memória auxiliar: Counting Sort cria contagens e saída; Radix Sort precisa de buckets ou uma saída temporária por rodada.</p>
+        </article>
+        <article>
+          <span class="concept-number">03</span>
+          <h3>Estabilidade</h3>
+          <p>Um algoritmo estável mantém a ordem relativa de elementos iguais. Isso é essencial para o Radix Sort funcionar corretamente.</p>
+        </article>
+        <article>
+          <span class="concept-number">04</span>
+          <h3>In-place</h3>
+          <p>Como precisam de estruturas auxiliares proporcionais à entrada ou à base, as versões clássicas desses algoritmos não são in-place.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>SortLab - demonstração visual de Radix Sort e Counting Sort.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
